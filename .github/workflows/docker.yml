@@ -18,7 +18,7 @@ jobs:
       fail-fast: true
       max-parallel: 1
       matrix:
-        branch: ['bookworm', 'bullseye', 'trixie']
+        branch: ['bookworm', 'trixie']
         folder: ['base', 'pyenv3', 'pyenv3-java']
         include:
         - branch: bookworm
@@ -70,7 +70,7 @@ jobs:
           tags: |
             ${{ secrets.DOCKERHUB_ACCOUNT }}/${{env.DOCKER_IMAGE_TAG}}:${{ env.DOCKER_IMAGE_BRANCH }}
             ghcr.io/${{ github.repository_owner }}/${{env.DOCKER_IMAGE_TAG}}:${{ env.DOCKER_IMAGE_BRANCH }}
-        if: ${{ matrix.branch != 'bookworm' }} # Non default branch
+        if: ${{ matrix.branch != 'trixie' }} # Non default branch
       - name: Push Docker
         uses: docker/build-push-action@v6
         with:
@@ -83,4 +83,4 @@ jobs:
             ${{ secrets.DOCKERHUB_ACCOUNT }}/${{env.DOCKER_IMAGE_TAG}}:latest
             ghcr.io/${{ github.repository_owner }}/${{env.DOCKER_IMAGE_TAG}}:${{ env.DOCKER_IMAGE_BRANCH }}
             ghcr.io/${{ github.repository_owner }}/${{env.DOCKER_IMAGE_TAG}}:latest
-        if: ${{ matrix.branch == 'bookworm' }} # Default branch
+        if: ${{ matrix.branch == 'trixie' }} # Default branch
