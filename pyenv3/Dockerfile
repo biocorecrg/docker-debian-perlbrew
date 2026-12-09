@@ -1,11 +1,11 @@
-FROM biocorecrg/debian-perlbrew:trixie
+FROM biocorecrg/debian-perlbrew:forky
 
 ARG PYENV_ROOT=/usr/local/python
-ARG PYTHON_VERSION=3.13.9
+ARG PYTHON_VERSION=3.15.3
 
 ENV PYENV_ROOT $PYENV_ROOT
 
-RUN set -x; apt-get update; apt-get upgrade; apt-get install -y git libreadline-dev sqlite3 libsqlite3-dev libssl-dev zlib1g-dev libbz2-dev tk-dev pkgconf libffi-dev libncursesw5-dev libgdbm-dev libc6-dev libssl-dev openssl xz-utils liblzma-dev
+RUN set -x; apt-get update; apt-get upgrade -y; apt-get install -y git libreadline-dev sqlite3 libsqlite3-dev libssl-dev zlib1g-dev libbz2-dev tk-dev pkgconf libffi-dev libncursesw5-dev libgdbm-dev libc6-dev libssl-dev openssl xz-utils liblzma-dev
 
 RUN bash -c 'curl -L https://raw.githubusercontent.com/pyenv/pyenv-installer/master/bin/pyenv-installer | bash'
 

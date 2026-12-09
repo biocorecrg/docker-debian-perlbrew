@@ -1,7 +1,7 @@
-FROM biocorecrg/debian-perlbrew-pyenv3:trixie
+FROM biocorecrg/debian-perlbrew-pyenv3:forky
 
-ARG JAVA_VERSION=21
-ARG MAVEN_VERSION=3.9.11
+ARG JAVA_VERSION=25
+ARG MAVEN_VERSION=3.10.2
 
 # Install Redis
 RUN set -x; apt-get update; apt-get -y upgrade;
