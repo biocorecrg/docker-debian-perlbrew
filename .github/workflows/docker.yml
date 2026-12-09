@@ -18,7 +18,7 @@ jobs:
       fail-fast: true
       max-parallel: 1
       matrix:
-        branch: ['bookworm', 'trixie']
+        branch: ['bookworm', 'trixie', 'forky']
         folder: ['base', 'pyenv3', 'pyenv3-java']
         include:
         - branch: bookworm
